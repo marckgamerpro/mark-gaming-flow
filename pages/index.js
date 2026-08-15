@@ -137,7 +137,7 @@ export default function App() {
   );
 
   const renderHome = () => (
-    <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+    <div className="animate-fade-up">
       <header className="max-w-4xl mx-auto text-center py-20 px-4">
         <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-tr from-cyan-500 to-purple-500 p-1">
           <div className="w-full h-full bg-slate-900 rounded-full flex items-center justify-center text-3xl">
@@ -184,7 +184,7 @@ export default function App() {
   );
 
   const renderEvents = () => (
-    <div className="max-w-5xl mx-auto py-12 px-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
+    <div className="max-w-5xl mx-auto py-12 px-4 animate-fade-up">
       <h2 className="text-4xl font-black text-white uppercase italic border-l-4 border-red-500 pl-4 mb-10">Panel de Eventos</h2>
 
       <div className="grid gap-8">
@@ -239,8 +239,8 @@ export default function App() {
   const renderEventModal = () => {
     if (!selectedEvent) return null;
     return (
-      <div className="fixed inset-0 z-[60] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
-        <div className={`bg-slate-900 border ${selectedEvent.color === 'red' ? 'border-red-500' : 'border-cyan-500'} max-w-2xl w-full rounded-2xl overflow-hidden shadow-2xl scale-in-95 animate-in duration-300`}>
+      <div className="fixed inset-0 z-[60] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-up">
+        <div className={`bg-slate-900 border ${selectedEvent.color === 'red' ? 'border-red-500' : 'border-cyan-500'} max-w-2xl w-full rounded-2xl overflow-hidden shadow-2xl animate-zoom-in`}>
           <div className={`h-2 ${selectedEvent.color === 'red' ? 'bg-red-600' : 'bg-cyan-600'}`}></div>
           <div className="p-8 relative">
             <button
@@ -289,7 +289,7 @@ export default function App() {
   };
 
   const renderChannels = () => (
-    <div className="max-w-6xl mx-auto py-12 px-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
+    <div className="max-w-6xl mx-auto py-12 px-4 animate-fade-up">
       <h2 className="text-4xl font-black text-white uppercase italic mb-10 border-l-4 border-cyan-500 pl-4">Mis Canales &amp; Redes</h2>
 
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
@@ -309,7 +309,7 @@ export default function App() {
   );
 
   const renderProjects = () => (
-    <div className="max-w-6xl mx-auto py-12 px-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
+    <div className="max-w-6xl mx-auto py-12 px-4 animate-fade-up">
       <h2 className="text-4xl font-black text-white uppercase italic mb-10 border-l-4 border-purple-500 pl-4">Mis Proyectos &amp; Apps</h2>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -352,7 +352,7 @@ export default function App() {
   );
 
   const renderProfile = () => (
-    <div className="max-w-3xl mx-auto py-12 px-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
+    <div className="max-w-3xl mx-auto py-12 px-4 animate-fade-up">
       <h2 className="text-3xl font-bold text-slate-500 mb-8">Sobre Mí</h2>
       <div className="bg-slate-900 p-8 rounded-2xl border border-slate-800 text-slate-400 space-y-6">
         <p>Bienvenido a la comunidad MGPYO.</p>
