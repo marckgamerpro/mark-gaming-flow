@@ -21,42 +21,46 @@ export default function App() {
   const eventsData = [
     {
       id: 'evt1',
-      title: 'Cacería en Arena Breakout',
+      game: 'Arena Breakout Mobile',
+      title: 'Cacería en Arena Breakout Mobile',
       status: 'ACTIVO',
       type: 'Principal',
-      desc: '¡Encuéntrame en directo, derrótame y mándame tu captura para ganar premios!',
+      desc: '¡Encuéntrame en directo, derrótame y mándame tu captura para ganar premios en Arena Breakout Mobile!',
       color: 'red',
-      platform: 'Mobile / PC',
+      platform: 'Arena Breakout Mobile / PC',
       link: 'https://forms.gle/4Kt6Qm7GVAwHQcwq7'
     },
     {
       id: 'evt2',
-      title: 'Evento de Halloween',
+      game: 'Arena Breakout Mobile',
+      title: 'Evento de Halloween en Arena Breakout Mobile',
       status: 'PRÓXIMAMENTE',
       type: 'Especial',
-      desc: 'Retos especiales, partidas personalizadas y sorteos terroríficos en directo. ¡Prepara tu mejor loadout!',
+      desc: 'Retos especiales, partidas personalizadas y sorteos terroríficos en directo en Arena Breakout Mobile. ¡Prepara tu mejor loadout!',
       color: 'orange',
-      platform: 'Comunidad',
+      platform: 'Comunidad — Arena Breakout Mobile',
       link: null
     },
     {
       id: 'evt3',
-      title: 'Especial de Navidad',
+      game: 'Arena Breakout Mobile',
+      title: 'Especial de Navidad en Arena Breakout Mobile',
       status: 'PRÓXIMAMENTE',
       type: 'Sorteo',
-      desc: 'Sorpresas, pases de batalla y regalos para los seguidores más activos de la comunidad.',
+      desc: 'Sorpresas, pases de batalla y regalos para los seguidores más activos de la comunidad del juego.',
       color: 'green',
-      platform: 'Comunidad',
+      platform: 'Comunidad — Arena Breakout Mobile',
       link: null
     },
     {
       id: 'evt4',
-      title: 'Fin de Año Masivo',
+      game: 'Arena Breakout Mobile',
+      title: 'Fin de Año Masivo en Arena Breakout Mobile',
       status: 'PRÓXIMAMENTE',
       type: 'Torneo',
-      desc: 'Cerramos el año con broche de oro. Torneo relámpago y sorteos masivos.',
+      desc: 'Cerramos el año con broche de oro en Arena Breakout Mobile. Torneo relámpago y sorteos masivos para la comunidad.',
       color: 'yellow',
-      platform: 'Comunidad',
+      platform: 'Comunidad — Arena Breakout Mobile',
       link: null
     }
   ];
@@ -204,6 +208,9 @@ export default function App() {
                 <div className={`inline-block ${ev.color === 'red' ? 'bg-red-600' : 'bg-slate-700'} text-white font-black text-xs px-3 py-1 uppercase tracking-widest rounded-full mb-4`}>
                   {ev.status === 'ACTIVO' ? '🔥' : '⏳'} Evento {ev.type}
                 </div>
+                <div className="inline-block mb-4 rounded-full border border-cyan-500/40 bg-cyan-500/10 px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-cyan-300">
+                  {ev.game}
+                </div>
                 <h3 className="text-3xl md:text-5xl font-black text-white uppercase italic mb-4">{ev.title}</h3>
                 <p className="text-slate-300 text-lg mb-8 max-w-2xl">
                   {ev.desc}
@@ -215,8 +222,8 @@ export default function App() {
                     <div className={ev.status === 'ACTIVO' ? 'text-green-400 font-black' : 'text-yellow-400 font-black'}>{ev.status}</div>
                   </div>
                   <div className="bg-slate-950/50 p-4 rounded-lg border border-slate-700 text-center">
-                    <div className="text-xs text-slate-400 uppercase font-bold mb-1">Categoría</div>
-                    <div className="text-white font-black text-sm">{ev.platform}</div>
+                    <div className="text-xs text-slate-400 uppercase font-bold mb-1">Juego</div>
+                    <div className="text-white font-black text-sm">{ev.game}</div>
                   </div>
                 </div>
               </div>
@@ -252,10 +259,17 @@ export default function App() {
             <div className={`inline-block ${selectedEvent.color === 'red' ? 'text-red-400 bg-red-400/10' : 'text-cyan-400 bg-cyan-400/10'} px-3 py-1 rounded-full text-xs font-black uppercase mb-4`}>
               Detalles del Evento
             </div>
+            <div className="inline-block mb-4 rounded-full border border-cyan-500/40 bg-cyan-500/10 px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-cyan-300">
+              {selectedEvent.game}
+            </div>
             <h2 className="text-3xl font-black italic text-white mb-4 uppercase">{selectedEvent.title}</h2>
             <p className="text-slate-300 mb-6">{selectedEvent.desc}</p>
 
             <div className="bg-slate-950 rounded-lg p-4 border border-slate-800 mb-6 font-mono text-sm">
+              <div className="flex justify-between mb-2">
+                <span className="text-slate-500">Juego:</span>
+                <span className="text-white">{selectedEvent.game}</span>
+              </div>
               <div className="flex justify-between mb-2">
                 <span className="text-slate-500">Estado:</span>
                 <span className={selectedEvent.status === 'ACTIVO' ? 'text-green-400 font-bold' : 'text-yellow-400 font-bold'}>{selectedEvent.status}</span>
